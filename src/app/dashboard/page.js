@@ -85,13 +85,14 @@ export default function DashboardPage() {
     setEditingTask(null)
   }
 
-  // Statistics
+  // Statistics - based on filtered tasks for developers, all tasks for managers
+  const statsSource = isDeveloper ? filteredTasks : tasks
   const stats = {
-    total: tasks.length,
-    open: tasks.filter(t => t.status === 'open').length,
-    inProgress: tasks.filter(t => t.status === 'in-progress').length,
-    pendingApproval: tasks.filter(t => t.status === 'pending-approval').length,
-    closed: tasks.filter(t => t.status === 'closed').length,
+    total: statsSource.length,
+    open: statsSource.filter(t => t.status === 'open').length,
+    inProgress: statsSource.filter(t => t.status === 'in-progress').length,
+    pendingApproval: statsSource.filter(t => t.status === 'pending-approval').length,
+    closed: statsSource.filter(t => t.status === 'closed').length,
   }
 
   return (
@@ -117,13 +118,13 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Statistics with Premium Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 mb-10">
-          <StatCard title="Total Tasks" value={stats.total} color="from-blue-500 to-blue-600" icon="📊" />
-          <StatCard title="Open" value={stats.open} color="from-gray-500 to-gray-600" icon="📝" />
-          <StatCard title="In Progress" value={stats.inProgress} color="from-yellow-500 to-orange-500" icon="⚡" />
-          <StatCard title="Pending Approval" value={stats.pendingApproval} color="from-purple-500 to-purple-600" icon="⏳" />
-          <StatCard title="Closed" value={stats.closed} color="from-green-500 to-green-600" icon="✅" />
+        {/* Statistics with Premium Cards - All in one line */}
+        <div className="grid grid-cols-5 gap-4 mb-10">
+          <StatCard title="Total Tasks" value={stats.total} />
+          <StatCard title="Open" value={stats.open} />
+          <StatCard title="In Progress" value={stats.inProgress} />
+          <StatCard title="Pending Approval" value={stats.pendingApproval} />
+          <StatCard title="Closed" value={stats.closed} />
         </div>
 
         {/* Analytics Chart */}
@@ -223,7 +224,7 @@ export default function DashboardPage() {
   )
 }
 
-function StatCard({ title, value, color, icon }) {
+function StatCard({ title, value }) {
   return (
     <div className="glass-card rounded-2xl shadow-lg border-0 p-6 card-hover animate-scale-in text-center">
       <div className="text-4xl font-bold text-gray-900 mb-2">{value}</div>
